@@ -2443,6 +2443,7 @@
             activeTab: 'overview',
             historyRange: '6M',
             initialBalance: 0,
+            initialBalanceMonth: null,
             language: 'pt-BR',
             currencySymbol: 'R$',
             transactions: [],
@@ -2552,12 +2553,24 @@
             }
 
             var divPerShare = safeNum(raw.dividendPerShare !== undefined ? raw.dividendPerShare : raw.dividend, 0, 0, 1e8);
+            var startMonth = isValidYYYYMM(raw.startMonth) ? raw.startMonth : getTodayYYYYMM();
+            var lots = [];
+            if (Array.isArray(raw.lots)) {
+                for (var li = 0; li < raw.lots.length; li++) {
+                    var lt = raw.lots[li];
+                    if (lt && isValidYYYYMM(lt.month) && safeNum(lt.qty, 0, 0) > 0) {
+                        lots.push({ month: lt.month, qty: Number(safeNum(lt.qty, 0, 0, 1e9).toFixed(4)) });
+                    }
+                }
+            }
             return {
                 id: sanitizePlainText(raw.id, 60) || uid('inv'),
                 name: name,
                 initialQuantity: Number(initQty.toFixed(4)),
                 purchasedQuantity: Number(boughtQty.toFixed(4)),
-                dividendPerShare: Number(divPerShare.toFixed(4))
+                dividendPerShare: Number(divPerShare.toFixed(4)),
+                startMonth: startMonth,
+                lots: lots
             };
         }
 
@@ -2577,6 +2590,7 @@
             appState.activeTab = TAB_ORDER.indexOf(parsed.activeTab) > -1 ? parsed.activeTab : 'overview';
             appState.historyRange = ['1M', '3M', '6M', '1Y', 'ALL'].indexOf(parsed.historyRange) > -1 ? parsed.historyRange : '6M';
             appState.initialBalance = safeNum(parsed.initialBalance, 0, -1e11, 1e11);
+            appState.initialBalanceMonth = isValidYYYYMM(parsed.initialBalanceMonth) ? parsed.initialBalanceMonth : null;
 
             if (SUPPORTED_LANGS.indexOf(parsed.language) > -1) {
                 uiFlags.language = parsed.language;
@@ -2862,21 +2876,36 @@
         // =====================================================================
         // CALCULOS CONSOLIDADOS DO MES E CARTEIRA
         // =====================================================================
-        function getMonthlyDividendsTotal() {
+        // Cotas em vigor num mês: zero antes do mês em que o ativo foi incluído
+        function quotasInMonth(inv, ym) {
+            if (!inv) return 0;
+            if (!isValidYYYYMM(ym)) return getTotalQuotas(inv);
+            var start = isValidYYYYMM(inv.startMonth) ? inv.startMonth : ym;
+            if (compareYYYYMM(ym, start) < 0) return 0;
+            var later = 0;
+            var lots = Array.isArray(inv.lots) ? inv.lots : [];
+            for (var i = 0; i < lots.length; i++) {
+                if (compareYYYYMM(lots[i].month, ym) > 0) later += safeNum(lots[i].qty, 0, 0);
+            }
+            return Math.max(0, Number((getTotalQuotas(inv) - later).toFixed(4)));
+        }
+
+        function getMonthlyDividendsTotal(ym) {
             var total = 0;
             for (var i = 0; i < appState.investments.length; i++) {
                 var inv = appState.investments[i];
-                total += getTotalQuotas(inv) * safeNum(inv.dividendPerShare, 0, 0);
+                var q = ym ? quotasInMonth(inv, ym) : getTotalQuotas(inv);
+                total += q * safeNum(inv.dividendPerShare, 0, 0);
             }
             return Number(total.toFixed(2));
         }
 
-        function getDividendsFormulaText() {
+        function getDividendsFormulaText(ym) {
             if (!appState.investments.length) return t('noAssetsCount');
             var parts = [];
             for (var i = 0; i < appState.investments.length; i++) {
                 var inv = appState.investments[i];
-                var q = getTotalQuotas(inv);
+                var q = ym ? quotasInMonth(inv, ym) : getTotalQuotas(inv);
                 if (q > 0) {
                     parts.push(inv.name + ' (' + formatQty(q) + ')');
                 }
@@ -2930,7 +2959,7 @@
                 }
             }
 
-            var dividends = getMonthlyDividendsTotal();
+            var dividends = getMonthlyDividendsTotal(ym);
             var totalIncome = Number((manualIncomeTotal + dividends).toFixed(2));
             expenseTotal = Number(expenseTotal.toFixed(2));
             var balance = Number((totalIncome - expenseTotal).toFixed(2));
@@ -2947,15 +2976,23 @@
         }
 
         function getAccumulatedWealthUntil(targetYm) {
-            var earliest = targetYm;
-            for (var i = 0; i < appState.transactions.length; i++) {
-                var m = appState.transactions[i].month;
-                if (isValidYYYYMM(m) && compareYYYYMM(m, earliest) < 0) {
-                    earliest = m;
-                }
+            var initBal = safeNum(appState.initialBalance, 0);
+            var initMonth = (initBal !== 0 && isValidYYYYMM(appState.initialBalanceMonth)) ? appState.initialBalanceMonth : null;
+            var startRef = null;
+            function consider(m) {
+                if (isValidYYYYMM(m) && (startRef === null || compareYYYYMM(m, startRef) < 0)) startRef = m;
             }
+            for (var i = 0; i < appState.transactions.length; i++) consider(appState.transactions[i].month);
+            for (var v = 0; v < appState.investments.length; v++) consider(appState.investments[v].startMonth);
+            consider(initMonth);
 
-            var cursor = earliest;
+            // Antes do primeiro mês de uso, tudo fica zerado
+            if (startRef !== null && compareYYYYMM(targetYm, startRef) < 0) {
+                return { initialBalance: 0, monthsAccumulated: 0, grandTotal: 0 };
+            }
+            if (startRef === null) startRef = targetYm;
+
+            var cursor = startRef;
             var monthsAccum = 0;
             var count = 0;
             while (compareYYYYMM(cursor, targetYm) <= 0 && count < 240) {
@@ -2966,11 +3003,12 @@
             }
 
             monthsAccum = Number(monthsAccum.toFixed(2));
-            var initBal = safeNum(appState.initialBalance, 0);
-            var grandTotal = Number((initBal + monthsAccum).toFixed(2));
+            var initApplies = initMonth ? compareYYYYMM(targetYm, initMonth) >= 0 : true;
+            var initShown = initApplies ? initBal : 0;
+            var grandTotal = Number((initShown + monthsAccum).toFixed(2));
 
             return {
-                initialBalance: initBal,
+                initialBalance: initShown,
                 monthsAccumulated: monthsAccum,
                 grandTotal: grandTotal
             };
@@ -3321,7 +3359,7 @@
                 html += '<div class="list-item-card" style="border-color:#a7f3d0; background:#f0fdf4;">' +
                     '<div class="item-meta">' +
                         '<div class="item-title" style="color:#065f46;">' + escapeHtml(t('dividendsTitle')) + '</div>' +
-                        '<div class="item-sub" style="color:#047857;">' + escapeHtml(getDividendsFormulaText()) + '</div>' +
+                        '<div class="item-sub" style="color:#047857;">' + escapeHtml(getDividendsFormulaText(summary.month)) + '</div>' +
                     '</div>' +
                     '<div class="item-right">' +
                         '<span class="badge badge-emerald">' + escapeHtml(t('autoBadge')) + '</span>' +
@@ -3474,6 +3512,13 @@
                 if (appState.investments[i].name === cleanTicker) {
                     appState.investments[i].initialQuantity = Number((safeNum(appState.investments[i].initialQuantity, 0) + initAdd).toFixed(4));
                     appState.investments[i].purchasedQuantity = Number((safeNum(appState.investments[i].purchasedQuantity, 0) + boughtAdd).toFixed(4));
+                    if (initAdd + boughtAdd > 0) {
+                        if (!Array.isArray(appState.investments[i].lots)) appState.investments[i].lots = [];
+                        appState.investments[i].lots.push({ month: appState.currentMonth, qty: Number((initAdd + boughtAdd).toFixed(4)) });
+                        if (!isValidYYYYMM(appState.investments[i].startMonth) || compareYYYYMM(appState.currentMonth, appState.investments[i].startMonth) < 0) {
+                            appState.investments[i].startMonth = appState.currentMonth;
+                        }
+                    }
                     if (dividendPerShare !== null && dividendPerShare !== undefined && !isNaN(dividendPerShare) && dividendPerShare >= 0) {
                         appState.investments[i].dividendPerShare = Number(dividendPerShare.toFixed(4));
                     }
@@ -3484,6 +3529,8 @@
             appState.investments.unshift({
                 id: uid('inv'),
                 name: cleanTicker,
+                startMonth: appState.currentMonth,
+                lots: (initAdd + boughtAdd) > 0 ? [{ month: appState.currentMonth, qty: Number((initAdd + boughtAdd).toFixed(4)) }] : [],
                 initialQuantity: Number(initAdd.toFixed(4)),
                 purchasedQuantity: Number(boughtAdd.toFixed(4)),
                 dividendPerShare: dividendPerShare !== null && dividendPerShare !== undefined && !isNaN(dividendPerShare) ? Number(dividendPerShare.toFixed(4)) : 0
@@ -3984,7 +4031,13 @@
                             showToast(t('toastInitBalInvalid'));
                             return;
                         }
+                        var prevInit = safeNum(appState.initialBalance, 0);
                         appState.initialBalance = Number(vBal.toFixed(2));
+                        if (appState.initialBalance === 0) {
+                            appState.initialBalanceMonth = null;
+                        } else if (!isValidYYYYMM(appState.initialBalanceMonth) || prevInit === 0) {
+                            appState.initialBalanceMonth = appState.currentMonth;
+                        }
                         saveState();
                         renderAll();
                         showToast(t('toastInitBalSaved'));
@@ -4057,6 +4110,7 @@
 
                     if (act === 'confirm-clear-all') {
                         appState.initialBalance = 0;
+                        appState.initialBalanceMonth = null;
                         appState.transactions = [];
                         appState.investments = [];
                         appState.currentMonth = getTodayYYYYMM();
@@ -4423,6 +4477,7 @@
                             appState.investments[i].initialQuantity = safeNum(parseBRNumber(document.getElementById('editInvInitQuotas').value), 0, 0);
                             appState.investments[i].purchasedQuantity = safeNum(parseBRNumber(document.getElementById('editInvBoughtQuotas').value), 0, 0);
                             appState.investments[i].dividendPerShare = safeNum(parseBRNumber(document.getElementById('editInvDividend').value), 0, 0);
+                            appState.investments[i].lots = [];
                             break;
                         }
                     }
