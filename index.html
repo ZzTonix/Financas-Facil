@@ -4,11 +4,8 @@
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Zelô</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20128%20128%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%22128%22%20x2=%22128%22%20y2=%220%22%20gradientUnits=%22userSpaceOnUse%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%233b1c71%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%236d28d9%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22128%22%20height=%22128%22%20rx=%2228%22%20fill=%22url(%23g)%22/%3E%3Cg%20transform=%22translate(14%2022)%20scale(2.5)%22%3E%3Cpath%20d=%22M20%2034V16%22%20stroke=%22%2334d399%22%20stroke-width=%222.8%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M20%2019C9%2019%204%2013%203%205C12%205%2019%2010%2020%2019Z%22%20fill=%22%23f3e8ff%22/%3E%3Cpath%20d=%22M19%2018L6%207M14.6%2014.1L15.2%2010.2M14.6%2014.1L11%2014.4M10.6%2010.8L11.4%207.4M10.6%2010.8L7.4%2011.4%22%20stroke=%22%23a855f7%22%20stroke-width=%220.95%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M20%2016C21%208%2028%202%2037%201C38%2010%2031%2016%2020%2016Z%22%20fill=%22%2334d399%22/%3E%3Cpath%20d=%22M21.5%2015.2L35%202.8M26.2%2011.2L25.4%2014.4M26.2%2011.2L28.4%208.6M30.4%207.4L29.6%2010.2M30.4%207.4L33.2%207%22%20stroke=%22%23ecfdf5%22%20stroke-width=%220.95%22%20stroke-linecap=%22round%22/%3E%3C/g%3E%3C/svg%3E">
+    <title>Finan&ccedil;as F&aacute;cil</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128' shape-rendering='geometricPrecision'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='16' y1='108' x2='106' y2='20' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%233b1c71'/%3E%3Cstop offset='50%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M25 98C15.5 98 9.5 89.5 13.8 78.5C19.5 63.5 39 55.5 64 55.5H88C82.5 64 72.8 68.5 59.2 68.5H40.5C29.5 68.5 23.8 74.5 23.8 81.5C23.8 85.8 27.5 88 31.8 88C39.8 88 47.2 79.5 53 64.8L60.8 44.2C66.6 29.5 76.2 21.5 91.5 21.5C98.8 21.5 104 25.5 105.8 30.2C100 36.5 92.4 38.8 84.5 38.8C76.8 38.8 71 43 67 53.2L59.2 73.8C51.5 92.5 38.2 98 25 98Z' fill='url(%23g)'/%3E%3Cpath d='M109 14L111.3 20.1L117.5 22.4L111.3 24.7L109 30.8L106.7 24.7L100.5 22.4L106.7 20.1L109 14Z' fill='%23a855f7'/%3E%3Cpath d='M98 48L100 53.2L105.2 55.2L100 57.2L98 62.4L96 57.2L90.8 55.2L96 53.2L98 48Z' fill='%239333ea'/%3E%3C/svg%3E">
     <style>
         :root {
             --font-serif: 'Noto Serif', 'Charter', 'Bitstream Charter', 'Sitka Text', 'Cambria', Georgia, serif;
@@ -80,77 +77,73 @@
         .app-header-inner {
             max-width: 540px;
             margin: 0 auto;
-            padding: 0 12px;
-            height: 64px;
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
+            padding: 0 10px;
+            height: 60px;
+            display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 6px;
-        }
-
-        .header-side-left {
-            justify-self: start;
         }
 
         .brand-box {
             display: flex;
             align-items: center;
-            justify-content: center;
+            gap: 5px;
             min-width: 0;
-            overflow: visible;
+            flex: 1 1 auto;
+            overflow: hidden;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            background: transparent;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            padding: 0;
         }
 
         .brand-wordmark {
             display: flex;
-            align-items: center;
-            font-family: 'Poppins', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
-            font-size: 31px;
-            line-height: 1;
+            align-items: baseline;
+            gap: 4px;
+            font-family: var(--font-serif);
+            font-size: 15px;
             letter-spacing: 0.02em;
             white-space: nowrap;
-            padding-top: 11px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-transform: uppercase;
             min-width: 0;
         }
 
         .brand-wordmark strong {
             font-weight: 700;
-            color: #3b1c71;
-            background: linear-gradient(135deg, #3b1c71 0%, #6d28d9 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: #2e1065;
         }
 
-        .brand-wordmark .ob {
-            position: relative;
-            display: inline-block;
-        }
-
-        .brand-wordmark .sprout {
-            position: absolute;
-            left: 50%;
-            bottom: 70%;
-            width: 0.7em;
-            height: auto;
-            transform: translateX(-50%);
-            -webkit-text-fill-color: initial;
+        .brand-wordmark span {
+            font-weight: 400;
+            color: #7c3aed;
         }
 
         .header-actions {
             display: flex;
             align-items: center;
-            justify-self: end;
             gap: 5px;
             position: relative;
             flex-shrink: 0;
         }
 
         .icon-btn {
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            border: 1px solid #ddd6fe;
-            background: linear-gradient(145deg, #faf5ff 0%, #ede9fe 100%);
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: 1px solid var(--border-soft);
+            background: var(--bg-subtle);
             color: #4c1d95;
             display: inline-flex;
             align-items: center;
@@ -159,23 +152,17 @@
             font-family: var(--font-ui);
             padding: 0;
             flex-shrink: 0;
-            box-shadow: 0 2px 6px rgba(76, 29, 149, 0.10);
             touch-action: manipulation;
         }
 
         .icon-btn:active {
-            background: #ddd6fe;
+            background: var(--primary-soft);
         }
 
         .icon-btn.is-privacy-active {
-            background: linear-gradient(145deg, #3b1c71 0%, #6d28d9 100%);
+            background: var(--primary);
             color: #ffffff;
-            border-color: #4c1d95;
-        }
-
-        .icon-btn .svg-ico {
-            width: 22px;
-            height: 22px;
+            border-color: var(--primary);
         }
 
         .svg-ico {
@@ -924,19 +911,40 @@
     <!-- Cabecalho Superior com Logo #4 sem quadrado de fundo -->
     <header class="app-header">
         <div class="app-header-inner">
-            <div class="header-side header-side-left">
-                <button type="button" data-action="toggle-privacy" id="btnPrivacyToggle" class="icon-btn" title="Ocultar ou mostrar valores" aria-label="Ocultar ou mostrar valores" aria-pressed="false">
-                    <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1.8 12C4.6 6.8 8 4.8 12 4.8S19.4 6.8 22.2 12C19.4 17.2 16 19.2 12 19.2S4.6 17.2 1.8 12Z"/><circle cx="12" cy="12" r="4.1"/><circle cx="12" cy="12" r="1.7" fill="#059669" stroke="none"/></svg>
-                </button>
-            </div>
             <div class="brand-box">
-                <div class="brand-wordmark" id="brandWordmark"><strong>Zel<span class="ob">o<svg class="sprout" viewBox="0 0 40 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M20 30V16" stroke="#059669" stroke-width="2.8" stroke-linecap="round"/><path d="M20 19C9 19 4 13 3 5C12 5 19 10 20 19Z" fill="#a855f7"/><path d="M19 18L6 7M14.6 14.1L15.2 10.2M14.6 14.1L11 14.4M10.6 10.8L11.4 7.4M10.6 10.8L7.4 11.4" stroke="#f3e8ff" stroke-width="0.95" stroke-linecap="round"/><path d="M20 16C21 8 28 2 37 1C38 10 31 16 20 16Z" fill="#059669"/><path d="M21.5 15.2L35 2.8M26.2 11.2L25.4 14.4M26.2 11.2L28.4 8.6M30.4 7.4L29.6 10.2M30.4 7.4L33.2 7" stroke="#f3e8ff" stroke-width="0.95" stroke-linecap="round"/></svg></span></strong></div>
+                <div class="brand-mark" aria-hidden="true">
+                    <svg width="38" height="38" viewBox="0 0 128 128" fill="none" style="display:block;" shape-rendering="geometricPrecision" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="ffBrandGradHD" x1="14" y1="108" x2="106" y2="20" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#3b1c71"/>
+                                <stop offset="52%" stop-color="#7c3aed"/>
+                                <stop offset="100%" stop-color="#a855f7"/>
+                            </linearGradient>
+                            <linearGradient id="ffRibbonHighlight" x1="24" y1="90" x2="94" y2="26" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.06"/>
+                                <stop offset="50%" stop-color="#ffffff" stop-opacity="0.28"/>
+                                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.08"/>
+                            </linearGradient>
+                            <linearGradient id="ffSparkleGrad" x1="90" y1="14" x2="118" y2="64" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#7c3aed"/>
+                                <stop offset="100%" stop-color="#a855f7"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M25 98C15.5 98 9.5 89.5 13.8 78.5C19.5 63.5 39 55.5 64 55.5H88C82.5 64 72.8 68.5 59.2 68.5H40.5C29.5 68.5 23.8 74.5 23.8 81.5C23.8 85.8 27.5 88 31.8 88C39.8 88 47.2 79.5 53 64.8L60.8 44.2C66.6 29.5 76.2 21.5 91.5 21.5C98.8 21.5 104 25.5 105.8 30.2C100 36.5 92.4 38.8 84.5 38.8C76.8 38.8 71 43 67 53.2L59.2 73.8C51.5 92.5 38.2 98 25 98Z" fill="url(#ffBrandGradHD)"/>
+                        <path d="M27 94.5C19 94.5 14.5 87.8 17.6 79.5C22.5 66.5 39.8 59 63 59H82C77.2 63.2 69.8 65.2 59.2 65.2H40.5C27.5 65.2 20.5 72.5 20.5 81.5C20.5 87.8 25.4 91.2 31.8 91.2C41.4 91.2 49.8 81.8 56 66L63.8 45.4C69.2 31.8 77.8 24.8 91.5 24.8C97 24.8 101 27.2 102.4 29.8C97.6 34 91.4 35.5 84.5 35.5C75.2 35.5 68.4 40.8 64 52L56.2 72.6C49.2 89.8 37.6 94.5 27 94.5Z" fill="url(#ffRibbonHighlight)"/>
+                        <path d="M109 14L111.3 20.1L117.5 22.4L111.3 24.7L109 30.8L106.7 24.7L100.5 22.4L106.7 20.1L109 14Z" fill="url(#ffSparkleGrad)"/>
+                        <path d="M98 48L100 53.2L105.2 55.2L100 57.2L98 62.4L96 57.2L90.8 55.2L96 53.2L98 48Z" fill="#a855f7"/>
+                    </svg>
+                </div>
+                <div class="brand-wordmark" id="brandWordmark"><strong>FINAN&Ccedil;AS</strong> <span>F&Aacute;CIL</span></div>
             </div>
 
             <div class="header-actions" id="headerMenuContainer">
-                
+                <button type="button" data-action="toggle-privacy" id="btnPrivacyToggle" class="icon-btn" title="Ocultar ou mostrar valores" aria-label="Ocultar ou mostrar valores" aria-pressed="false">
+                    <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
                 <button type="button" data-action="toggle-menu" id="btnMoreMenu" class="icon-btn" title="Mais op&ccedil;&otilde;es" aria-label="Mais op&ccedil;&otilde;es" aria-expanded="false" aria-haspopup="true">
-                    <svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2.3"/><circle cx="12" cy="12" r="2.3" fill="#059669"/><circle cx="12" cy="19" r="2.3"/></svg>
+                    <svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
                 </button>
 
                 <div id="headerDropdownMenu" class="dropdown-menu" style="display: none;" role="menu">
@@ -951,10 +959,6 @@
                     <button type="button" data-action="export-csv" class="dropdown-item" role="menuitem">
                         <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
                         <span data-i18n="menuExportCsv">Exportar CSV</span>
-                    </button>
-                    <button type="button" data-action="open-report" class="dropdown-item indigo" role="menuitem">
-                        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-                        <span data-i18n="repMenu">Relatório do Mês</span>
                     </button>
                     <div class="dropdown-divider"></div>
                     <button type="button" data-action="open-clear-all" class="dropdown-item danger" role="menuitem">
@@ -1006,20 +1010,6 @@
                         <div id="invHeroAnnualProj" class="hero-sub-metric" style="color:#6ee7b7;">+ R$ 0,00</div>
                     </div>
                 </div>
-            </div>
-
-            <!-- Alocacao da carteira -->
-            <div class="card stack-gap" id="allocCard" style="display:none;">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                    <h2 class="card-title" data-i18n="allocTitle">Alocação da Carteira</h2>
-                </div>
-                <div class="range-pills">
-                    <button type="button" class="range-pill is-active" data-action="alloc-mode" data-mode="quotas" data-i18n="allocByQuotas">Por Cotas</button>
-                    <button type="button" class="range-pill" data-action="alloc-mode" data-mode="income" data-i18n="allocByIncome">Por Renda</button>
-                </div>
-                <div id="allocBar"></div>
-                <div id="allocList" class="stack-gap"></div>
-                <div id="allocAlert"></div>
             </div>
 
             <!-- Cadastro Individual de Ativo -->
@@ -1276,18 +1266,6 @@
                 </div>
             </div>
 
-            <div class="card stack-gap" id="goalsCard">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                    <div>
-                        <h2 class="card-title" data-i18n="goalsTitle">Metas e Objetivos</h2>
-                        <p class="card-sub" data-i18n="goalsSub">Reserve uma parte do patrimônio para cada objetivo.</p>
-                    </div>
-                    <button type="button" class="btn-indigo-sm" data-action="open-goal-new" data-i18n="goalNew">Nova meta</button>
-                </div>
-                <div id="goalsWarning"></div>
-                <div id="goalsListContainer" class="stack-gap"></div>
-            </div>
-
             <div class="card">
                 <h2 class="card-title" data-i18n="wlInitCardTitle">Saldo Inicial da Carteira</h2>
                 <p class="card-sub" data-i18n="wlInitCardSub">Valor de partida somado ao resultado acumulado de todos os meses.</p>
@@ -1525,53 +1503,6 @@
         </div>
     </div>
 
-    <!-- Modal de Meta -->
-    <div id="goalModal" class="modal-backdrop" style="display: none;" role="dialog" aria-modal="true" aria-label="Meta">
-        <div class="modal-card stack-gap">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-                <h3 id="goalModalHeading" class="card-title">Nova Meta</h3>
-                <button type="button" class="mini-action-btn" data-close-modal="goalModal" aria-label="Fechar">
-                    <svg class="svg-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                </button>
-            </div>
-            <form id="goalForm" class="stack-gap">
-                <input type="hidden" id="goalIdInput">
-                <div>
-                    <label for="goalNameInput" class="field-label" data-i18n="goalName">Nome da meta</label>
-                    <input type="text" id="goalNameInput" class="input-control" maxlength="60" required>
-                </div>
-                <div class="grid-2">
-                    <div>
-                        <label for="goalTargetInput" class="field-label" data-i18n="goalTargetLbl">Valor da meta</label>
-                        <input type="text" inputmode="decimal" id="goalTargetInput" class="input-control" placeholder="0,00" required>
-                    </div>
-                    <div>
-                        <label for="goalReservedInput" class="field-label" data-i18n="goalReservedLbl">Parcela reservada</label>
-                        <input type="text" inputmode="decimal" id="goalReservedInput" class="input-control" placeholder="0,00">
-                    </div>
-                </div>
-                <div class="grid-2">
-                    <button type="button" data-action="delete-goal" id="btnDeleteGoal" class="btn-soft-danger" data-i18n="btnDelete">Excluir</button>
-                    <button type="submit" class="btn-indigo-sm" data-i18n="btnSaveChanges">Salvar Alterações</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Modal Relatorio do Mes -->
-    <div id="reportModal" class="modal-backdrop" style="display: none;" role="dialog" aria-modal="true" aria-label="Relatório">
-        <div class="modal-card stack-gap">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-                <h3 id="reportModalTitle" class="card-title">Relatório</h3>
-                <button type="button" class="mini-action-btn" data-close-modal="reportModal" aria-label="Fechar">
-                    <svg class="svg-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                </button>
-            </div>
-            <div id="reportBody" class="stack-gap"></div>
-            <button type="button" data-action="copy-report" class="btn btn-primary" data-i18n="repCopy">Copiar Resumo</button>
-        </div>
-    </div>
-
     <!-- Modal Alternativo de Exportacao/Copia para Ambiente Incorporado (iframe) -->
     <div id="embedExportModal" class="modal-backdrop" style="display: none;" role="dialog" aria-modal="true" aria-label="Salvar ou Copiar Arquivo">
         <div class="modal-card stack-gap">
@@ -1585,7 +1516,7 @@
             <textarea id="embedExportTextarea" class="textarea-control" rows="6" readonly style="font-size:11.5px; font-family:monospace;"></textarea>
             <div class="grid-2">
                 <button type="button" data-action="copy-embed-export" id="btnCopyEmbedExport" class="btn btn-primary" data-i18n="btnCopyContent">Copiar Conte&uacute;do</button>
-                <a id="linkDataUriDownload" href="#" download="Zelo.txt" class="btn btn-secondary" style="text-decoration:none;" data-i18n="btnDownloadFile">Baixar Arquivo</a>
+                <a id="linkDataUriDownload" href="#" download="Financas_Facil.txt" class="btn btn-secondary" style="text-decoration:none;" data-i18n="btnDownloadFile">Baixar Arquivo</a>
             </div>
         </div>
     </div>
@@ -1722,7 +1653,7 @@
                 btnSaveChanges: 'Salvar Altera\u00e7\u00f5es',
                 backupModalTitle: 'App Local & Backup JSON',
                 backupModalSub: 'Salve o arquivo do aplicativo no aparelho ou exporte/restaure seus backups.',
-                btnSaveAppHtml: 'Salvar App Local (zelo.html)',
+                btnSaveAppHtml: 'Salvar App Local (financas_facil.html)',
                 btnExportJson: 'Exportar Backup (.json)',
                 lblRestoreBackup: 'Restaurar Backup (.json)',
                 clearModalTitle: 'Limpar Todos os Dados?',
@@ -1887,7 +1818,7 @@
                 btnSaveChanges: 'Save Changes',
                 backupModalTitle: 'Local App & JSON Backup',
                 backupModalSub: 'Save the app file on your device or export/restore your backups.',
-                btnSaveAppHtml: 'Save Local App (zelo.html)',
+                btnSaveAppHtml: 'Save Local App (financas_facil.html)',
                 btnExportJson: 'Export Backup (.json)',
                 lblRestoreBackup: 'Restore Backup (.json)',
                 clearModalTitle: 'Clear All Data?',
@@ -2052,7 +1983,7 @@
                 btnSaveChanges: '\u00c4nderungen speichern',
                 backupModalTitle: 'Lokale App & JSON-Backup',
                 backupModalSub: 'Speichern Sie die App auf dem Ger\u00e4t oder exportieren/importieren Sie Backups.',
-                btnSaveAppHtml: 'Lokale App speichern (zelo.html)',
+                btnSaveAppHtml: 'Lokale App speichern (financas_facil.html)',
                 btnExportJson: 'Backup exportieren (.json)',
                 lblRestoreBackup: 'Backup wiederherstellen (.json)',
                 clearModalTitle: 'Alle Daten l\u00f6schen?',
@@ -2217,7 +2148,7 @@
                 btnSaveChanges: 'Guardar Cambios',
                 backupModalTitle: 'App Local y Respaldo JSON',
                 backupModalSub: 'Guarda el archivo de la aplicaci\u00f3n en el dispositivo o exporta/restaura tus respaldos.',
-                btnSaveAppHtml: 'Guardar App Local (zelo.html)',
+                btnSaveAppHtml: 'Guardar App Local (financas_facil.html)',
                 btnExportJson: 'Exportar Respaldo (.json)',
                 lblRestoreBackup: 'Restaurar Respaldo (.json)',
                 clearModalTitle: '\u00bfBorrar Todos los Datos?',
@@ -2333,84 +2264,6 @@
             Object.keys(I18N_EXTRA[lg]).forEach(function (k) { I18N[lg][k] = I18N_EXTRA[lg][k]; });
         });
 
-        var I18N_EXTRA2 = {
-            'pt-BR': {
-                goalsTitle: 'Metas e Objetivos', goalsSub: 'Reserve uma parte do patrimônio para cada objetivo.', goalNew: 'Nova meta',
-                goalName: 'Nome da meta', goalTargetLbl: 'Valor da meta ({c})', goalReservedLbl: 'Parcela do patrimônio reservada ({c})',
-                goalMain: 'Principal', goalDone: 'Concluído', goalSetMain: 'Marcar como principal', goalReservedOf: '{r} de {t}',
-                goalRemaining: 'Faltam {v}', goalEtaOne: '≈ 1 mês (em {d})', goalEtaMany: '≈ {n} meses (em {d})',
-                goalEtaNone: 'Sem sobra mensal média para estimar o prazo.',
-                goalWarn: 'A soma reservada ({s}) ultrapassa seu patrimônio total ({w}). O mesmo dinheiro pode estar sendo contado duas vezes.',
-                goalEmpty: 'Nenhuma meta criada ainda.', goalModalNew: 'Nova Meta', goalModalEdit: 'Editar Meta',
-                goalInvalid: 'Informe um nome e um valor de meta válidos.', goalMainTitle: 'Meta principal',
-                goalAvgNote: 'Estimativa pela sobra média mensal: {v}',
-                repMenu: 'Relatório do Mês', repIn: 'Entrou (receitas + dividendos)', repOut: 'Saiu (despesas)', repSaveRate: 'Taxa de economia',
-                repVillain: 'Maior vilão do mês', repNoExpenses: 'Sem despesas no mês', repVillainFmt: '{c} — {p}% das despesas ({v})',
-                repCompare: 'Comparativo', repLess: 'Você gastou {v} a menos que em {m}.', repMore: 'Você gastou {v} a mais que em {m}.',
-                repSame: 'Seus gastos foram iguais aos de {m}.', repNoPrev: 'Sem mês anterior para comparar.', repCopy: 'Copiar Resumo',
-                repTitleFmt: 'Relatório de {m}',
-                allocTitle: 'Alocação da Carteira', allocByQuotas: 'Por Cotas', allocByIncome: 'Por Renda',
-                allocWarnQuotas: '{n} concentra {p}% das cotas da carteira.', allocWarnIncome: '{n} gera {p}% dos dividendos mensais.'
-            },
-            'en': {
-                goalsTitle: 'Goals & Objectives', goalsSub: 'Set aside part of your wealth for each objective.', goalNew: 'New goal',
-                goalName: 'Goal name', goalTargetLbl: 'Goal amount ({c})', goalReservedLbl: 'Wealth set aside ({c})',
-                goalMain: 'Main', goalDone: 'Completed', goalSetMain: 'Mark as main', goalReservedOf: '{r} of {t}',
-                goalRemaining: '{v} to go', goalEtaOne: '≈ 1 month (by {d})', goalEtaMany: '≈ {n} months (by {d})',
-                goalEtaNone: 'No average monthly surplus to estimate a timeline.',
-                goalWarn: 'The reserved total ({s}) exceeds your total wealth ({w}). The same money may be counted twice.',
-                goalEmpty: 'No goals yet.', goalModalNew: 'New Goal', goalModalEdit: 'Edit Goal',
-                goalInvalid: 'Enter a valid name and goal amount.', goalMainTitle: 'Main goal',
-                goalAvgNote: 'Estimate based on average monthly surplus: {v}',
-                repMenu: 'Monthly Report', repIn: 'Came in (income + dividends)', repOut: 'Went out (expenses)', repSaveRate: 'Savings rate',
-                repVillain: 'Biggest spending category', repNoExpenses: 'No expenses this month', repVillainFmt: '{c} — {p}% of expenses ({v})',
-                repCompare: 'Comparison', repLess: 'You spent {v} less than in {m}.', repMore: 'You spent {v} more than in {m}.',
-                repSame: 'Your spending matched {m}.', repNoPrev: 'No previous month to compare.', repCopy: 'Copy Summary',
-                repTitleFmt: 'Report for {m}',
-                allocTitle: 'Portfolio Allocation', allocByQuotas: 'By Shares', allocByIncome: 'By Income',
-                allocWarnQuotas: '{n} holds {p}% of the portfolio shares.', allocWarnIncome: '{n} generates {p}% of monthly dividends.'
-            },
-            'de': {
-                goalsTitle: 'Ziele & Vorhaben', goalsSub: 'Reservieren Sie einen Teil des Vermögens für jedes Ziel.', goalNew: 'Neues Ziel',
-                goalName: 'Name des Ziels', goalTargetLbl: 'Zielbetrag ({c})', goalReservedLbl: 'Reservierter Vermögensanteil ({c})',
-                goalMain: 'Hauptziel', goalDone: 'Erreicht', goalSetMain: 'Als Hauptziel markieren', goalReservedOf: '{r} von {t}',
-                goalRemaining: 'Es fehlen {v}', goalEtaOne: '≈ 1 Monat (bis {d})', goalEtaMany: '≈ {n} Monate (bis {d})',
-                goalEtaNone: 'Kein durchschnittlicher Monatsüberschuss für eine Prognose.',
-                goalWarn: 'Die reservierte Summe ({s}) übersteigt Ihr Gesamtvermögen ({w}). Dasselbe Geld könnte doppelt gezählt sein.',
-                goalEmpty: 'Noch keine Ziele.', goalModalNew: 'Neues Ziel', goalModalEdit: 'Ziel bearbeiten',
-                goalInvalid: 'Geben Sie einen gültigen Namen und Zielbetrag ein.', goalMainTitle: 'Hauptziel',
-                goalAvgNote: 'Schätzung basiert auf dem durchschnittlichen Monatsüberschuss: {v}',
-                repMenu: 'Monatsbericht', repIn: 'Eingenommen (Einnahmen + Dividenden)', repOut: 'Ausgegeben (Ausgaben)', repSaveRate: 'Sparquote',
-                repVillain: 'Größter Kostentreiber', repNoExpenses: 'Keine Ausgaben im Monat', repVillainFmt: '{c} — {p}% der Ausgaben ({v})',
-                repCompare: 'Vergleich', repLess: 'Sie haben {v} weniger ausgegeben als in {m}.', repMore: 'Sie haben {v} mehr ausgegeben als in {m}.',
-                repSame: 'Ihre Ausgaben entsprachen denen von {m}.', repNoPrev: 'Kein Vormonat zum Vergleichen.', repCopy: 'Zusammenfassung kopieren',
-                repTitleFmt: 'Bericht für {m}',
-                allocTitle: 'Portfolio-Verteilung', allocByQuotas: 'Nach Anteilen', allocByIncome: 'Nach Ertrag',
-                allocWarnQuotas: '{n} macht {p}% der Portfolio-Anteile aus.', allocWarnIncome: '{n} erzeugt {p}% der monatlichen Dividenden.'
-            },
-            'es': {
-                goalsTitle: 'Metas y Objetivos', goalsSub: 'Reserva una parte del patrimonio para cada objetivo.', goalNew: 'Nueva meta',
-                goalName: 'Nombre de la meta', goalTargetLbl: 'Valor de la meta ({c})', goalReservedLbl: 'Parte del patrimonio reservada ({c})',
-                goalMain: 'Principal', goalDone: 'Completada', goalSetMain: 'Marcar como principal', goalReservedOf: '{r} de {t}',
-                goalRemaining: 'Faltan {v}', goalEtaOne: '≈ 1 mes (en {d})', goalEtaMany: '≈ {n} meses (en {d})',
-                goalEtaNone: 'Sin excedente mensual promedio para estimar el plazo.',
-                goalWarn: 'La suma reservada ({s}) supera tu patrimonio total ({w}). El mismo dinero podría estar contado dos veces.',
-                goalEmpty: 'Aún no hay metas.', goalModalNew: 'Nueva Meta', goalModalEdit: 'Editar Meta',
-                goalInvalid: 'Ingresa un nombre y un valor de meta válidos.', goalMainTitle: 'Meta principal',
-                goalAvgNote: 'Estimación según el excedente mensual promedio: {v}',
-                repMenu: 'Informe del Mes', repIn: 'Entró (ingresos + dividendos)', repOut: 'Salió (gastos)', repSaveRate: 'Tasa de ahorro',
-                repVillain: 'Mayor gasto del mes', repNoExpenses: 'Sin gastos en el mes', repVillainFmt: '{c} — {p}% de los gastos ({v})',
-                repCompare: 'Comparativo', repLess: 'Gastaste {v} menos que en {m}.', repMore: 'Gastaste {v} más que en {m}.',
-                repSame: 'Tus gastos fueron iguales a los de {m}.', repNoPrev: 'Sin mes anterior para comparar.', repCopy: 'Copiar Resumen',
-                repTitleFmt: 'Informe de {m}',
-                allocTitle: 'Distribución de la Cartera', allocByQuotas: 'Por Unidades', allocByIncome: 'Por Renta',
-                allocWarnQuotas: '{n} concentra el {p}% de las unidades de la cartera.', allocWarnIncome: '{n} genera el {p}% de los dividendos mensuales.'
-            }
-        };
-        Object.keys(I18N_EXTRA2).forEach(function (lg) {
-            Object.keys(I18N_EXTRA2[lg]).forEach(function (k) { I18N[lg][k] = I18N_EXTRA2[lg][k]; });
-        });
-
         function decSep() { return uiFlags.language === 'en' ? '.' : ','; }
         function thouSep() { return uiFlags.language === 'en' ? ',' : '.'; }
 
@@ -2479,8 +2332,8 @@
             edit: '<svg class="svg-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
             close: '<svg class="svg-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
             repeat: '<svg class="svg-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>',
-            eyeOpen: '<svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1.8 12C4.6 6.8 8 4.8 12 4.8S19.4 6.8 22.2 12C19.4 17.2 16 19.2 12 19.2S4.6 17.2 1.8 12Z"/><circle cx="12" cy="12" r="4.1"/><circle cx="12" cy="12" r="1.7" fill="#059669" stroke="none"/></svg>',
-            eyeOff: '<svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(0 -1.6)"><path d="M2.5 9.5C5.5 15.2 18.5 15.2 21.5 9.5"/><path d="M12 15.2V18.6M6.4 13.6L4.7 16.3M17.6 13.6L19.3 16.3"/></g></svg>'
+            eyeOpen: '<svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
+            eyeOff: '<svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>'
         };
 
         var CATEGORIES = {
@@ -2591,7 +2444,6 @@
             historyRange: '6M',
             initialBalance: 0,
             initialBalanceMonth: null,
-            goals: [],
             language: 'pt-BR',
             currencySymbol: 'R$',
             transactions: [],
@@ -2602,7 +2454,6 @@
             quickRecurring: false,
             incomeRecurring: false,
             recentExpanded: false,
-            allocMode: 'quotas',
             privacyMode: false,
             language: 'pt-BR',
             currencySymbol: 'R$',
@@ -2762,16 +2613,6 @@
             for (var k = 0; k < invs.length; k++) {
                 var si = sanitizeInvestment(invs[k]);
                 if (si) appState.investments.push(si);
-            }
-
-            appState.goals = [];
-            var gls = Array.isArray(parsed.goals) ? parsed.goals : [];
-            var mainSeen = false;
-            for (var gi = 0; gi < gls.length; gi++) {
-                var sg = sanitizeGoal(gls[gi]);
-                if (!sg) continue;
-                if (sg.main) { if (mainSeen) sg.main = false; mainSeen = true; }
-                appState.goals.push(sg);
             }
 
             uiFlags.pickerYear = parseInt(appState.currentMonth.split('-')[0], 10);
@@ -2993,7 +2834,13 @@
             }
 
             var brandEl = document.getElementById('brandWordmark');
-            document.title = 'Zel\u00f4';
+            var useEnglishName = (lang === 'en' || lang === 'de');
+            if (brandEl) {
+                brandEl.innerHTML = useEnglishName
+                    ? '<strong>EASY</strong> <span>FINANCES</span>'
+                    : '<strong>FINAN\u00c7AS</strong> <span>F\u00c1CIL</span>';
+            }
+            document.title = useEnglishName ? 'Easy Finances' : 'Finan\u00e7as F\u00e1cil';
 
             var ATTR_MAP = [
                 ['#btnPrivacyToggle', 'ttPrivacy', true], ['#btnRecoveryTop', 'ttRefresh', true], ['#btnMoreMenu', 'ttMore', true],
@@ -3629,319 +3476,6 @@
             }
         }
 
-        // =====================================================================
-        // METAS, RELATORIO DO MES E ALOCACAO
-        // =====================================================================
-        function sanitizeGoal(raw) {
-            if (!raw || typeof raw !== 'object') return null;
-            var name = sanitizePlainText(raw.name, 60);
-            var target = safeNum(raw.target, 0, 0, 1e12);
-            if (!name || target <= 0) return null;
-            return {
-                id: sanitizePlainText(raw.id, 60) || uid('goal'),
-                name: name,
-                target: Number(target.toFixed(2)),
-                reserved: Number(safeNum(raw.reserved, 0, 0, 1e12).toFixed(2)),
-                main: Boolean(raw.main)
-            };
-        }
-
-        function getFirstRecordMonth() {
-            var start = null;
-            function consider(m) {
-                if (isValidYYYYMM(m) && (start === null || compareYYYYMM(m, start) < 0)) start = m;
-            }
-            for (var i = 0; i < appState.transactions.length; i++) consider(appState.transactions[i].month);
-            for (var v = 0; v < appState.investments.length; v++) consider(appState.investments[v].startMonth);
-            if (safeNum(appState.initialBalance, 0) !== 0) consider(appState.initialBalanceMonth);
-            return start;
-        }
-
-        function getAverageMonthlySurplus() {
-            var start = getFirstRecordMonth();
-            if (start === null) return 0;
-            var from = addMonths(appState.currentMonth, -5);
-            if (compareYYYYMM(from, start) < 0) from = start;
-            if (compareYYYYMM(from, appState.currentMonth) > 0) return 0;
-            var sum = 0;
-            var count = 0;
-            var cursor = from;
-            while (compareYYYYMM(cursor, appState.currentMonth) <= 0 && count < 12) {
-                sum += getMonthSummary(cursor).balance;
-                cursor = addMonths(cursor, 1);
-                count++;
-            }
-            return count ? sum / count : 0;
-        }
-
-        function goalEtaText(goal, avg) {
-            var remaining = goal.target - goal.reserved;
-            if (remaining <= 0) return '';
-            if (avg <= 0) return t('goalEtaNone');
-            var n = Math.ceil(remaining / avg);
-            if (n > 1200) return t('goalEtaNone');
-            var d = formatMonthMMYYYY(addMonths(appState.currentMonth, n));
-            return n === 1 ? t('goalEtaOne', { d: d }) : t('goalEtaMany', { n: n, d: d });
-        }
-
-        function goalBarHtml(pct, done) {
-            return '<div class="bar-track" style="height:8px;"><div class="bar-fill" style="width:' + pct + '%; background:' + (done ? '#059669' : '#7c3aed') + ';"></div></div>';
-        }
-
-        function renderGoalsUI() {
-            var listBox = document.getElementById('goalsListContainer');
-            var warnBox = document.getElementById('goalsWarning');
-            var goals = (appState.goals || []).slice().sort(function (a, b) { return (b.main ? 1 : 0) - (a.main ? 1 : 0); });
-            var avg = getAverageMonthlySurplus();
-            var wealth = getAccumulatedWealthUntil(appState.currentMonth);
-
-            if (listBox) {
-                if (!goals.length) {
-                    listBox.innerHTML = '<div class="empty-box">' + escapeHtml(t('goalEmpty')) + '</div>';
-                } else {
-                    var html = '';
-                    for (var i = 0; i < goals.length; i++) {
-                        var g = goals[i];
-                        var done = g.reserved >= g.target;
-                        var pct = Math.min(100, Math.round((g.reserved / g.target) * 100));
-                        var eta = goalEtaText(g, avg);
-                        var starStyle = g.main ? 'background:#f3e8ff; color:#6d28d9; border-color:#c4b5fd;' : '';
-                        html += '<div style="border:1px solid ' + (g.main ? '#c4b5fd' : '#e6e1f2') + '; background:' + (g.main ? '#faf5ff' : '#ffffff') + '; border-radius:14px; padding:12px 13px;">' +
-                            '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">' +
-                                '<div class="item-meta">' +
-                                    '<div class="item-title">' + escapeHtml(g.name) + '</div>' +
-                                    '<div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:4px;">' +
-                                        (g.main ? '<span class="badge badge-indigo">' + escapeHtml(t('goalMain')) + '</span>' : '') +
-                                        (done ? '<span class="badge badge-emerald">' + escapeHtml(t('goalDone')) + '</span>' : '') +
-                                    '</div>' +
-                                '</div>' +
-                                '<div class="item-right">' +
-                                    '<button type="button" class="mini-action-btn" style="' + starStyle + '" data-action="goal-main" data-id="' + escapeHtml(g.id) + '" title="' + escapeHtml(t('goalSetMain')) + '" aria-label="' + escapeHtml(t('goalSetMain')) + '" aria-pressed="' + String(g.main) + '">' +
-                                        '<svg class="svg-ico-sm" viewBox="0 0 24 24" fill="' + (g.main ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>' +
-                                    '</button>' +
-                                    '<button type="button" class="mini-action-btn" data-action="edit-goal" data-id="' + escapeHtml(g.id) + '" title="' + escapeHtml(t('ttEdit')) + '">' + SVG_ICONS.edit + '</button>' +
-                                '</div>' +
-                            '</div>' +
-                            '<div style="margin-top:8px;">' + goalBarHtml(pct, done) + '</div>' +
-                            '<div style="display:flex; justify-content:space-between; gap:8px; margin-top:6px; font-size:12px; color:#645b78;">' +
-                                '<span class="num-tabular">' + escapeHtml(t('goalReservedOf', { r: formatBRL(g.reserved), t: formatBRL(g.target) })) + ' (' + pct + '%)</span>' +
-                                (done ? '' : '<span class="num-tabular" style="font-weight:700; color:#4c1d95;">' + escapeHtml(t('goalRemaining', { v: formatBRL(g.target - g.reserved) })) + '</span>') +
-                            '</div>' +
-                            (eta ? '<div style="margin-top:4px; font-size:11.5px; color:#645b78;">' + escapeHtml(eta) + '</div>' : '') +
-                        '</div>';
-                    }
-                    if (avg > 0) {
-                        html += '<div style="font-size:11px; color:#938aa6;">' + escapeHtml(t('goalAvgNote', { v: formatBRL(avg) })) + '</div>';
-                    }
-                    listBox.innerHTML = html;
-                }
-            }
-
-            if (warnBox) {
-                var reservedSum = 0;
-                for (var w = 0; w < goals.length; w++) reservedSum += goals[w].reserved;
-                if (reservedSum > 0 && reservedSum > wealth.grandTotal + 0.004) {
-                    warnBox.innerHTML = '<div style="background:#fffbeb; border:1px solid #fde68a; color:#92400e; border-radius:12px; padding:8px 11px; font-size:11.5px; line-height:1.4;">' +
-                        escapeHtml(t('goalWarn', { s: formatBRL(reservedSum), w: formatBRL(wealth.grandTotal) })) + '</div>';
-                } else {
-                    warnBox.innerHTML = '';
-                }
-            }
-        }
-
-        function openGoalModal(id) {
-            var goal = null;
-            if (id) {
-                for (var i = 0; i < appState.goals.length; i++) {
-                    if (appState.goals[i].id === id) { goal = appState.goals[i]; break; }
-                }
-                if (!goal) return;
-            }
-            document.getElementById('goalIdInput').value = goal ? goal.id : '';
-            document.getElementById('goalNameInput').value = goal ? goal.name : '';
-            document.getElementById('goalTargetInput').value = goal ? goal.target.toFixed(2).replace('.', decSep()) : '';
-            document.getElementById('goalReservedInput').value = goal ? goal.reserved.toFixed(2).replace('.', decSep()) : '';
-            document.getElementById('goalModalHeading').textContent = goal ? t('goalModalEdit') : t('goalModalNew');
-            document.getElementById('btnDeleteGoal').style.visibility = goal ? 'visible' : 'hidden';
-            openModal('goalModal');
-        }
-
-        function getReportData(ym) {
-            var sum = getMonthSummary(ym);
-            var rate = sum.income > 0 ? Math.round((sum.balance / sum.income) * 1000) / 10 : null;
-            var catTotals = {};
-            for (var i = 0; i < sum.expenses.length; i++) {
-                var e = sum.expenses[i];
-                catTotals[e.category] = (catTotals[e.category] || 0) + e.amount;
-            }
-            var top = null;
-            Object.keys(catTotals).forEach(function (c) {
-                if (!top || catTotals[c] > top.total) top = { category: c, total: catTotals[c] };
-            });
-            if (top) top.pct = sum.expense > 0 ? Math.round((top.total / sum.expense) * 100) : 0;
-            var prevYm = addMonths(ym, -1);
-            var start = getFirstRecordMonth();
-            var prev = (start !== null && compareYYYYMM(prevYm, start) >= 0) ? getMonthSummary(prevYm) : null;
-            return { sum: sum, rate: rate, top: top, prevYm: prevYm, prev: prev };
-        }
-
-        function buildReportLines(ym) {
-            var d = getReportData(ym);
-            var compare;
-            if (!d.prev) {
-                compare = t('repNoPrev');
-            } else {
-                var diff = Number((d.prev.expense - d.sum.expense).toFixed(2));
-                var pm = formatMonthMMYYYY(d.prevYm);
-                if (Math.abs(diff) < 0.005) compare = t('repSame', { m: pm });
-                else if (diff > 0) compare = t('repLess', { v: formatBRL(diff), m: pm });
-                else compare = t('repMore', { v: formatBRL(Math.abs(diff)), m: pm });
-            }
-            return [
-                { label: t('repIn'), value: formatBRL(d.sum.income) },
-                { label: t('repOut'), value: formatBRL(d.sum.expense) },
-                { label: t('repSaveRate'), value: d.rate === null ? '\u2014' : d.rate.toFixed(1).replace('.', decSep()) + '%' },
-                { label: t('repVillain'), value: d.top ? t('repVillainFmt', { c: translateCategory(d.top.category), p: d.top.pct, v: formatBRL(d.top.total) }) : t('repNoExpenses') },
-                { label: t('repCompare'), value: compare }
-            ];
-        }
-
-        function buildReportText() {
-            var wasPrivate = uiFlags.privacyMode;
-            uiFlags.privacyMode = false;
-            var text = '';
-            try {
-                var ym = appState.currentMonth;
-                var lines = buildReportLines(ym);
-                text = document.title + ' - ' + t('exSummaryWord') + ' ' + formatMonthMMYYYY(ym);
-                for (var i = 0; i < lines.length; i++) {
-                    text += '\n' + lines[i].label + ': ' + lines[i].value;
-                }
-            } finally {
-                uiFlags.privacyMode = wasPrivate;
-            }
-            return text;
-        }
-
-        function openReportModal() {
-            var ym = appState.currentMonth;
-            var lines = buildReportLines(ym);
-            document.getElementById('reportModalTitle').textContent = t('repTitleFmt', { m: formatMonthMMYYYY(ym) });
-            var html = '';
-            for (var i = 0; i < lines.length; i++) {
-                html += '<div style="padding:9px 11px; background:#faf9fd; border:1px solid #e6e1f2; border-radius:11px;">' +
-                    '<div class="field-label" style="margin:0 0 2px;">' + escapeHtml(lines[i].label) + '</div>' +
-                    '<div style="font-size:14px; font-weight:700; color:#2e1065; line-height:1.4;">' + escapeHtml(lines[i].value) + '</div>' +
-                '</div>';
-            }
-            document.getElementById('reportBody').innerHTML = html;
-            openModal('reportModal');
-        }
-
-        function fallbackCopyText(text) {
-            var ta = document.createElement('textarea');
-            ta.value = text;
-            ta.setAttribute('readonly', '');
-            ta.style.position = 'fixed';
-            ta.style.top = '0';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.focus();
-            ta.select();
-            var ok = false;
-            try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-            document.body.removeChild(ta);
-            return ok;
-        }
-
-        function copyReportToClipboard() {
-            var text = buildReportText();
-            function done(ok) { showToast(ok ? t('toastCopied') : t('toastCopyManual')); }
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopyText(text)); });
-            } else {
-                done(fallbackCopyText(text));
-            }
-        }
-
-        var ALLOC_COLORS = ['#6d28d9', '#059669', '#d946ef', '#0284c7', '#e11d48', '#f59e0b', '#4f46e5', '#64748b'];
-
-        function renderAllocationCard() {
-            var card = document.getElementById('allocCard');
-            if (!card) return;
-            var rows = [];
-            var totalQ = 0;
-            var totalInc = 0;
-            for (var i = 0; i < appState.investments.length; i++) {
-                var inv = appState.investments[i];
-                var q = getTotalQuotas(inv);
-                var inc = q * safeNum(inv.dividendPerShare, 0, 0);
-                rows.push({ name: inv.name, q: q, inc: inc });
-                totalQ += q;
-                totalInc += inc;
-            }
-            if (!rows.length || totalQ <= 0) {
-                card.style.display = 'none';
-                return;
-            }
-            card.style.display = 'block';
-
-            var mode = uiFlags.allocMode === 'income' ? 'income' : 'quotas';
-            var pills = card.querySelectorAll('[data-action="alloc-mode"]');
-            for (var p = 0; p < pills.length; p++) {
-                pills[p].classList.toggle('is-active', pills[p].getAttribute('data-mode') === mode);
-            }
-
-            rows.sort(function (a, b) { return (mode === 'income' ? b.inc - a.inc : b.q - a.q); });
-            for (var c = 0; c < rows.length; c++) rows[c].color = ALLOC_COLORS[c % ALLOC_COLORS.length];
-            var total = mode === 'income' ? totalInc : totalQ;
-
-            var barHtml = '<div style="display:flex; height:14px; border-radius:999px; overflow:hidden; background:#f3effb;">';
-            var listHtml = '';
-            for (var r = 0; r < rows.length; r++) {
-                var row = rows[r];
-                var val = mode === 'income' ? row.inc : row.q;
-                var pct = total > 0 ? (val / total) * 100 : 0;
-                var pctTxt = pct.toFixed(pct >= 10 || pct === 0 ? 0 : 1).replace('.', decSep()) + '%';
-                if (pct > 0) {
-                    barHtml += '<div title="' + escapeHtml(row.name + ' ' + pctTxt) + '" style="width:' + pct.toFixed(2) + '%; background:' + row.color + ';"></div>';
-                }
-                listHtml += '<div>' +
-                    '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12.5px;">' +
-                        '<span style="display:inline-flex; align-items:center; gap:6px; font-weight:700; color:#2e1065; min-width:0;">' +
-                            '<span class="cat-dot" style="background:' + row.color + ';"></span>' + escapeHtml(row.name) +
-                        '</span>' +
-                        '<span class="num-tabular" style="font-weight:700; color:#4c1d95; white-space:nowrap;">' +
-                            (mode === 'income' ? formatBRL(row.inc) + t('perMonthSuffix') : formatQty(row.q)) + ' · ' + pctTxt +
-                        '</span>' +
-                    '</div>' +
-                    '<div class="bar-track"><div class="bar-fill" style="width:' + Math.min(100, pct).toFixed(2) + '%; background:' + row.color + ';"></div></div>' +
-                '</div>';
-            }
-            barHtml += '</div>';
-            document.getElementById('allocBar').innerHTML = barHtml;
-            document.getElementById('allocList').innerHTML = listHtml;
-
-            var alerts = [];
-            if (rows.length >= 2) {
-                var topQ = rows.slice().sort(function (a, b) { return b.q - a.q; })[0];
-                var pQ = Math.round((topQ.q / totalQ) * 100);
-                if (pQ > 50) alerts.push(t('allocWarnQuotas', { n: topQ.name, p: pQ }));
-                if (totalInc > 0) {
-                    var topI = rows.slice().sort(function (a, b) { return b.inc - a.inc; })[0];
-                    var pI = Math.round((topI.inc / totalInc) * 100);
-                    if (pI > 50) alerts.push(t('allocWarnIncome', { n: topI.name, p: pI }));
-                }
-            }
-            var alertBox = document.getElementById('allocAlert');
-            if (alertBox) {
-                alertBox.innerHTML = alerts.length
-                    ? '<div style="background:#fffbeb; border:1px solid #fde68a; color:#92400e; border-radius:12px; padding:8px 11px; font-size:11.5px; line-height:1.45;">' +
-                        alerts.map(escapeHtml).join('<br>') + '</div>'
-                    : '';
-            }
-        }
-
         function renderAll() {
             var banner = document.getElementById('runtimeErrorBanner');
             if (banner) banner.classList.remove('is-visible');
@@ -3952,8 +3486,6 @@
             renderOverviewTab(summary);
             renderIncomeTab(summary);
             renderWealthTab();
-            renderGoalsUI();
-            renderAllocationCard();
         }
 
         // =====================================================================
@@ -4273,7 +3805,7 @@
                 lines.push(t('exTypeExpense') + ';"' + exp.description.replace(/"/g, '""') + '";"' + translateCategory(exp.category) + '";' + formatMonthMMYYYY(ym) + ';-' + exp.amount.toFixed(2).replace('.', decSep()));
             }
 
-            triggerFileDownload('\uFEFF' + lines.join('\n'), 'Zelo_' + ym + '.csv', 'text/csv;charset=utf-8;');
+            triggerFileDownload('\uFEFF' + lines.join('\n'), 'Financas_Facil_' + ym + '.csv', 'text/csv;charset=utf-8;');
         }
 
         function exportMonthExcelXLS() {
@@ -4311,7 +3843,7 @@
                 '<table border="1"><tr><th>' + t('exColAsset') + '</th><th>' + t('lblInitQuotas') + '</th><th>' + t('lblBoughtQuotas') + '</th><th>' + t('exColTotalQ') + '</th><th>' + t('exColDivQ') + '</th><th>' + t('exColMonthlyYield') + '</th></tr>' + invRows + '</table>' +
                 '</body></html>';
 
-            triggerFileDownload('\uFEFF' + xlsHtml, 'Zelo_' + ym + '.xls', 'application/vnd.ms-excel;charset=utf-8;');
+            triggerFileDownload('\uFEFF' + xlsHtml, 'Financas_Facil_' + ym + '.xls', 'application/vnd.ms-excel;charset=utf-8;');
         }
 
         // =====================================================================
@@ -4477,51 +4009,6 @@
                         return;
                     }
 
-                    if (act === 'open-goal-new') {
-                        openGoalModal(null);
-                        return;
-                    }
-
-                    if (act === 'edit-goal' && itemId) {
-                        openGoalModal(itemId);
-                        return;
-                    }
-
-                    if (act === 'goal-main' && itemId) {
-                        for (var gm = 0; gm < appState.goals.length; gm++) {
-                            var gt = appState.goals[gm];
-                            gt.main = gt.id === itemId ? !gt.main : false;
-                        }
-                        saveState();
-                        renderAll();
-                        return;
-                    }
-
-                    if (act === 'delete-goal') {
-                        var delGoalId = document.getElementById('goalIdInput').value;
-                        appState.goals = appState.goals.filter(function (x) { return x.id !== delGoalId; });
-                        closeModal('goalModal');
-                        saveState();
-                        renderAll();
-                        return;
-                    }
-
-                    if (act === 'open-report') {
-                        openReportModal();
-                        return;
-                    }
-
-                    if (act === 'copy-report') {
-                        copyReportToClipboard();
-                        return;
-                    }
-
-                    if (act === 'alloc-mode') {
-                        uiFlags.allocMode = actionBtn.getAttribute('data-mode') === 'income' ? 'income' : 'quotas';
-                        renderAllocationCard();
-                        return;
-                    }
-
                     if (act === 'toggle-recent') {
                         uiFlags.recentExpanded = !uiFlags.recentExpanded;
                         renderOverviewTab(getMonthSummary(appState.currentMonth));
@@ -4624,7 +4111,6 @@
                     if (act === 'confirm-clear-all') {
                         appState.initialBalance = 0;
                         appState.initialBalanceMonth = null;
-                        appState.goals = [];
                         appState.transactions = [];
                         appState.investments = [];
                         appState.currentMonth = getTodayYYYYMM();
@@ -4974,43 +4460,6 @@
                 saveState();
                 renderAll();
                 showToast(desc);
-            });
-
-            // Formulario de metas
-            document.getElementById('goalForm').addEventListener('submit', function (ev) {
-                ev.preventDefault();
-                var gid = document.getElementById('goalIdInput').value;
-                var gname = sanitizePlainText(document.getElementById('goalNameInput').value, 60);
-                var gtarget = parseBRNumber(document.getElementById('goalTargetInput').value);
-                var gresRaw = document.getElementById('goalReservedInput').value;
-                var gres = gresRaw.trim() ? parseBRNumber(gresRaw) : 0;
-                if (!gname || isNaN(gtarget) || gtarget <= 0 || isNaN(gres) || gres < 0) {
-                    showToast(t('goalInvalid'));
-                    return;
-                }
-                if (gid) {
-                    for (var gi = 0; gi < appState.goals.length; gi++) {
-                        if (appState.goals[gi].id === gid) {
-                            appState.goals[gi].name = gname;
-                            appState.goals[gi].target = Number(gtarget.toFixed(2));
-                            appState.goals[gi].reserved = Number(gres.toFixed(2));
-                            break;
-                        }
-                    }
-                } else {
-                    var hasMain = appState.goals.some(function (x) { return x.main; });
-                    appState.goals.push({
-                        id: uid('goal'),
-                        name: gname,
-                        target: Number(gtarget.toFixed(2)),
-                        reserved: Number(gres.toFixed(2)),
-                        main: !hasMain
-                    });
-                }
-                closeModal('goalModal');
-                saveState();
-                renderAll();
-                showToast(t('toastChangesSaved'));
             });
 
             // Edicao de registro
