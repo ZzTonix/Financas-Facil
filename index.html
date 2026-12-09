@@ -234,6 +234,11 @@
             touch-action: manipulation;
         }
 
+        a.dropdown-item {
+            text-decoration: none;
+            box-sizing: border-box;
+        }
+
         .dropdown-item:active {
             background: var(--primary-soft);
         }
@@ -946,16 +951,24 @@
                     </button>
                     <button type="button" data-action="export-excel" class="dropdown-item emerald" role="menuitem">
                         <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="9" x2="9" y2="21"/></svg>
-                        <span data-i18n="menuExportExcel">Exportar Excel (.xls)</span>
+                        <span data-i18n="menuExportExcel">Exportar Excel (.xlsx)</span>
                     </button>
-                    <button type="button" data-action="export-csv" class="dropdown-item" role="menuitem">
-                        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
-                        <span data-i18n="menuExportCsv">Exportar CSV</span>
+                    <button type="button" data-action="export-json-backup" class="dropdown-item" role="menuitem">
+                        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        <span data-i18n="btnExportJson">Exportar Backup (.json)</span>
+                    </button>
+                    <button type="button" data-action="open-import-json" class="dropdown-item" role="menuitem">
+                        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        <span data-i18n="lblRestoreBackup">Restaurar Backup (.json)</span>
                     </button>
                     <button type="button" data-action="open-report" class="dropdown-item indigo" role="menuitem">
                         <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
                         <span data-i18n="repMenu">Relatório do Mês</span>
                     </button>
+                    <a id="feedbackLink" href="https://forms.gle/rN23vHrfCQ1948MX8" target="_blank" rel="noopener noreferrer" data-action="close-menu" class="dropdown-item indigo" role="menuitem">
+                        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        <span data-i18n="menuFeedback">Feedbacks</span>
+                    </a>
                     <div class="dropdown-divider"></div>
                     <button type="button" data-action="open-clear-all" class="dropdown-item danger" role="menuitem">
                         <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
@@ -1572,6 +1585,23 @@
         </div>
     </div>
 
+    <input type="file" id="importBackupInput" accept=".json,application/json" style="display:none;">
+
+    <!-- Modal Restaurar Backup -->
+    <div id="importBackupModal" class="modal-backdrop" style="display: none;" role="dialog" aria-modal="true" aria-label="Backup">
+        <div class="modal-card stack-gap">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3 class="card-title" data-i18n="lblRestoreBackup">Restaurar Backup (.json)</h3>
+                <button type="button" class="mini-action-btn" data-close-modal="importBackupModal" aria-label="Fechar">
+                    <svg class="svg-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <p id="importBackupSummary" class="card-sub" style="font-size:13.5px; color:#2e1065; font-weight:700;"></p>
+            <button type="button" data-action="import-restore" class="btn btn-primary" data-i18n="csvImportReplace">Restaurar este backup</button>
+            <p class="card-sub" data-i18n="csvImportHint"></p>
+        </div>
+    </div>
+
     <!-- Modal Alternativo de Exportacao/Copia para Ambiente Incorporado (iframe) -->
     <div id="embedExportModal" class="modal-backdrop" style="display: none;" role="dialog" aria-modal="true" aria-label="Salvar ou Copiar Arquivo">
         <div class="modal-card stack-gap">
@@ -1609,7 +1639,7 @@
             'pt-BR': {
                 menuSettings: 'Configura\u00e7\u00f5es',
                 menuLocalBackup: 'App Local & Backup',
-                menuExportExcel: 'Exportar Excel (.xls)',
+                menuExportExcel: 'Exportar Excel (.xlsx)',
                 menuExportCsv: 'Exportar CSV',
                 menuClearAll: 'Limpar Tudo',
                 settingsModalTitle: 'Configura\u00e7\u00f5es',
@@ -1774,7 +1804,7 @@
             'en': {
                 menuSettings: 'Settings',
                 menuLocalBackup: 'Local App & Backup',
-                menuExportExcel: 'Export Excel (.xls)',
+                menuExportExcel: 'Export Excel (.xlsx)',
                 menuExportCsv: 'Export CSV',
                 menuClearAll: 'Clear All Data',
                 settingsModalTitle: 'Settings',
@@ -1939,7 +1969,7 @@
             'de': {
                 menuSettings: 'Einstellungen',
                 menuLocalBackup: 'Lokale App & Backup',
-                menuExportExcel: 'Excel exportieren (.xls)',
+                menuExportExcel: 'Excel exportieren (.xlsx)',
                 menuExportCsv: 'CSV exportieren',
                 menuClearAll: 'Alle Daten l\u00f6schen',
                 settingsModalTitle: 'Einstellungen',
@@ -2104,7 +2134,7 @@
             'es': {
                 menuSettings: 'Configuraci\u00f3n',
                 menuLocalBackup: 'App Local y Respaldo',
-                menuExportExcel: 'Exportar Excel (.xls)',
+                menuExportExcel: 'Exportar Excel (.xlsx)',
                 menuExportCsv: 'Exportar CSV',
                 menuClearAll: 'Borrar Todo',
                 settingsModalTitle: 'Configuraci\u00f3n',
@@ -2409,6 +2439,52 @@
         };
         Object.keys(I18N_EXTRA2).forEach(function (lg) {
             Object.keys(I18N_EXTRA2[lg]).forEach(function (k) { I18N[lg][k] = I18N_EXTRA2[lg][k]; });
+        });
+
+        var I18N_EXTRA3 = {
+            'pt-BR': {
+                menuFeedback: 'Feedbacks', ttDuplicate: 'Duplicar', toastExpenseDuplicated: 'Despesa duplicada neste mês.',
+                csvColRecurring: 'Recorrente', csvColInstallment: 'Parcela', csvColReserved: 'Reservado', csvColMain: 'Principal',
+                csvTypeAsset: 'Ativo', csvTypeInitial: 'Saldo Inicial', csvTypeGoal: 'Meta', csvYes: 'Sim', csvNo: 'Não',
+                menuImportCsv: 'Importar CSV', csvImportTitle: 'Importar CSV', csvImportFound: 'Encontrados no arquivo:',
+                csvCountTx: '{n} lançamentos', csvCountAsset: '{n} ativos', csvCountGoal: '{n} metas', csvCountInit: 'saldo inicial',
+                csvImportMerge: 'Adicionar aos dados atuais', csvImportReplace: 'Restaurar este backup',
+                csvImportHint: 'Isso substitui todos os dados atuais pelos do arquivo.',
+                csvImportEmpty: 'Nenhum registro válido encontrado no arquivo.', csvImportDone: 'Importação concluída: {n} registros.'
+            },
+            'en': {
+                menuFeedback: 'Feedback', ttDuplicate: 'Duplicate', toastExpenseDuplicated: 'Expense duplicated in this month.',
+                csvColRecurring: 'Recurring', csvColInstallment: 'Installment', csvColReserved: 'Reserved', csvColMain: 'Main',
+                csvTypeAsset: 'Asset', csvTypeInitial: 'Initial Balance', csvTypeGoal: 'Goal', csvYes: 'Yes', csvNo: 'No',
+                menuImportCsv: 'Import CSV', csvImportTitle: 'Import CSV', csvImportFound: 'Found in file:',
+                csvCountTx: '{n} entries', csvCountAsset: '{n} assets', csvCountGoal: '{n} goals', csvCountInit: 'initial balance',
+                csvImportMerge: 'Add to current data', csvImportReplace: 'Restore this backup',
+                csvImportHint: 'This replaces all current data with the file contents.',
+                csvImportEmpty: 'No valid records found in the file.', csvImportDone: 'Import finished: {n} records.'
+            },
+            'de': {
+                menuFeedback: 'Feedback', ttDuplicate: 'Duplizieren', toastExpenseDuplicated: 'Ausgabe in diesem Monat dupliziert.',
+                csvColRecurring: 'Wiederkehrend', csvColInstallment: 'Rate', csvColReserved: 'Reserviert', csvColMain: 'Hauptziel',
+                csvTypeAsset: 'Wert', csvTypeInitial: 'Anfangssaldo', csvTypeGoal: 'Ziel', csvYes: 'Ja', csvNo: 'Nein',
+                menuImportCsv: 'CSV importieren', csvImportTitle: 'CSV importieren', csvImportFound: 'In der Datei gefunden:',
+                csvCountTx: '{n} Buchungen', csvCountAsset: '{n} Werte', csvCountGoal: '{n} Ziele', csvCountInit: 'Anfangssaldo',
+                csvImportMerge: 'Zu aktuellen Daten hinzufügen', csvImportReplace: 'Dieses Backup wiederherstellen',
+                csvImportHint: 'Dadurch werden alle aktuellen Daten durch die der Datei ersetzt.',
+                csvImportEmpty: 'Keine gültigen Einträge in der Datei gefunden.', csvImportDone: 'Import abgeschlossen: {n} Einträge.'
+            },
+            'es': {
+                menuFeedback: 'Feedback', ttDuplicate: 'Duplicar', toastExpenseDuplicated: 'Gasto duplicado en este mes.',
+                csvColRecurring: 'Recurrente', csvColInstallment: 'Cuota', csvColReserved: 'Reservado', csvColMain: 'Principal',
+                csvTypeAsset: 'Activo', csvTypeInitial: 'Saldo Inicial', csvTypeGoal: 'Meta', csvYes: 'Sí', csvNo: 'No',
+                menuImportCsv: 'Importar CSV', csvImportTitle: 'Importar CSV', csvImportFound: 'Encontrado en el archivo:',
+                csvCountTx: '{n} movimientos', csvCountAsset: '{n} activos', csvCountGoal: '{n} metas', csvCountInit: 'saldo inicial',
+                csvImportMerge: 'Añadir a los datos actuales', csvImportReplace: 'Restaurar esta copia',
+                csvImportHint: 'Esto reemplaza todos los datos actuales por los del archivo.',
+                csvImportEmpty: 'No se encontraron registros válidos en el archivo.', csvImportDone: 'Importación completada: {n} registros.'
+            }
+        };
+        Object.keys(I18N_EXTRA3).forEach(function (lg) {
+            Object.keys(I18N_EXTRA3[lg]).forEach(function (k) { I18N[lg][k] = I18N_EXTRA3[lg][k]; });
         });
 
         function decSep() { return uiFlags.language === 'en' ? '.' : ','; }
@@ -2995,6 +3071,15 @@
             var brandEl = document.getElementById('brandWordmark');
             document.title = 'Zel\u00f4';
 
+            var FEEDBACK_LINKS = {
+                'pt-BR': 'https://forms.gle/rN23vHrfCQ1948MX8',
+                'en': 'https://forms.gle/aKiEVGmvXb6wAvsJ7',
+                'de': 'https://forms.gle/YDwc5TcCebQ3oUvS6',
+                'es': 'https://forms.gle/TcJ5x242WwPunD8X8'
+            };
+            var feedbackEl = document.getElementById('feedbackLink');
+            if (feedbackEl) feedbackEl.setAttribute('href', FEEDBACK_LINKS[lang] || FEEDBACK_LINKS['pt-BR']);
+
             var ATTR_MAP = [
                 ['#btnPrivacyToggle', 'ttPrivacy', true], ['#btnRecoveryTop', 'ttRefresh', true], ['#btnMoreMenu', 'ttMore', true],
                 ['#btnPrevMonth', 'ttPrevMonth', true], ['#btnNextMonth', 'ttNextMonth', true], ['#btnOpenMonthPicker', 'ttPickMonth', true],
@@ -3350,6 +3435,7 @@
                     '<div class="item-right">' +
                         '<span class="item-value" style="color:#e11d48;">-' + formatBRL(item.amount) + '</span>' +
                         '<button type="button" class="mini-action-btn" data-action="edit-tx" data-id="' + escapeHtml(item.id) + '" title="' + escapeHtml(t('ttEdit')) + '">' + SVG_ICONS.edit + '</button>' +
+                        '<button type="button" class="mini-action-btn" data-action="dup-exp" data-id="' + escapeHtml(item.id) + '" title="' + escapeHtml(t('ttDuplicate')) + '" aria-label="' + escapeHtml(t('ttDuplicate')) + '"><svg class="svg-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>' +
                         '<button type="button" class="mini-action-btn" data-action="del-exp" data-id="' + escapeHtml(item.id) + '" title="' + escapeHtml(t('ttDelete')) + '">' + SVG_ICONS.close + '</button>' +
                     '</div>' +
                 '</div>';
@@ -4234,84 +4320,232 @@
             openModal('embedExportModal');
         }
 
-        function triggerFileDownload(content, filename, mimeType) {
-            var blob = new Blob([content], { type: mimeType });
-            try {
-                var url = URL.createObjectURL(blob);
-                var a = document.createElement('a');
-                a.href = url;
-                a.download = filename;
-                a.rel = 'noopener';
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                setTimeout(function () { URL.revokeObjectURL(url); }, 2500);
-                if (IS_EMBEDDED) {
-                    openEmbedExportFallback(content, filename, mimeType);
-                } else {
-                    showToast(filename);
+        function isMobileDevice() {
+            return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '') ||
+                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        }
+
+        // Entrega um arquivo: no celular tenta a folha de compartilhamento (abre no Excel, Planilhas, Arquivos...),
+        // e usa o download normal como alternativa.
+        function triggerFileDownload(content, filename, mimeType, binary) {
+            var cleanMime = String(mimeType || 'application/octet-stream');
+            var baseMime = cleanMime.split(';')[0];
+            var blob = (content instanceof Blob) ? content : new Blob([content], { type: baseMime });
+            var textFallback = binary ? null : String(content);
+
+            function fallbackDownload() {
+                try {
+                    var url = URL.createObjectURL(blob);
+                    var a = document.createElement('a');
+                    a.href = url;
+                    a.download = filename;
+                    a.rel = 'noopener';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+                    if (IS_EMBEDDED && textFallback !== null) {
+                        openEmbedExportFallback(textFallback, filename, cleanMime);
+                    } else {
+                        showToast(filename);
+                    }
+                } catch (err) {
+                    if (textFallback !== null) openEmbedExportFallback(textFallback, filename, cleanMime);
                 }
-            } catch (err) {
-                openEmbedExportFallback(content, filename, mimeType);
             }
+
+            if (isMobileDevice() && typeof File === 'function' && navigator.share && navigator.canShare) {
+                try {
+                    var file = new File([blob], filename, { type: baseMime });
+                    if (navigator.canShare({ files: [file] })) {
+                        navigator.share({ files: [file], title: filename }).catch(function (err) {
+                            if (!err || err.name !== 'AbortError') fallbackDownload();
+                        });
+                        return;
+                    }
+                } catch (e) { /* segue para o download normal */ }
+            }
+            fallbackDownload();
         }
 
-        function exportMonthCSV() {
-            var ym = appState.currentMonth;
-            var sum = getMonthSummary(ym);
-            var lines = [[t('exColType'), t('exColDesc'), t('exColCat'), t('exColMonth'), t('exColValue')].join(';')];
-
-            if (sum.dividends > 0) {
-                lines.push(t('exTypeIncome') + ';' + t('dividendsTitle') + ';' + translateCategory('Investimentos') + ';' + formatMonthMMYYYY(ym) + ';' + sum.dividends.toFixed(2).replace('.', decSep()));
-            }
-            for (var i = 0; i < sum.incomes.length; i++) {
-                var inc = sum.incomes[i];
-                lines.push(t('exTypeIncome') + ';"' + inc.description.replace(/"/g, '""') + '";"' + translateCategory(inc.category) + '";' + formatMonthMMYYYY(ym) + ';' + inc.amount.toFixed(2).replace('.', decSep()));
-            }
-            for (var k = 0; k < sum.expenses.length; k++) {
-                var exp = sum.expenses[k];
-                lines.push(t('exTypeExpense') + ';"' + exp.description.replace(/"/g, '""') + '";"' + translateCategory(exp.category) + '";' + formatMonthMMYYYY(ym) + ';-' + exp.amount.toFixed(2).replace('.', decSep()));
-            }
-
-            triggerFileDownload('\uFEFF' + lines.join('\n'), 'Zelo_' + ym + '.csv', 'text/csv;charset=utf-8;');
+        // =====================================================================
+        // BACKUP EM JSON
+        // =====================================================================
+        function exportBackupJSON() {
+            appState.language = uiFlags.language;
+            appState.currencySymbol = uiFlags.currencySymbol;
+            var payload = { app: 'Zelo', version: 1, exportedAt: new Date().toISOString(), data: appState };
+            var stamp = new Date().toISOString().slice(0, 10);
+            triggerFileDownload(JSON.stringify(payload, null, 2), 'Zelo_backup_' + stamp + '.json', 'application/json;charset=utf-8;');
         }
 
-        function exportMonthExcelXLS() {
+        var pendingBackup = null;
+
+        function openBackupModal(data) {
+            pendingBackup = data;
+            var parts = [];
+            var nTx = Array.isArray(data.transactions) ? data.transactions.length : 0;
+            var nInv = Array.isArray(data.investments) ? data.investments.length : 0;
+            var nGoals = Array.isArray(data.goals) ? data.goals.length : 0;
+            if (nTx) parts.push(t('csvCountTx', { n: nTx }));
+            if (nInv) parts.push(t('csvCountAsset', { n: nInv }));
+            if (nGoals) parts.push(t('csvCountGoal', { n: nGoals }));
+            if (safeNum(data.initialBalance, 0) !== 0) parts.push(t('csvCountInit'));
+            document.getElementById('importBackupSummary').textContent = t('csvImportFound') + ' ' + (parts.length ? parts.join(', ') : '0');
+            openModal('importBackupModal');
+        }
+
+        function applyBackup() {
+            var d = pendingBackup;
+            if (!d) return;
+            if (!validateAndApplyParsedState(d)) {
+                showToast(t('toastInvalidBackupStruct'));
+                return;
+            }
+            pendingBackup = null;
+            saveUiPreferences();
+            saveState();
+            closeModal('importBackupModal');
+            applyStaticTranslations();
+            switchTab(appState.activeTab);
+            renderAll();
+            showToast(t('toastBackupRestored'));
+        }
+
+        // =====================================================================
+        // EXPORTACAO EXCEL (.XLSX REAL, ABRE NO CELULAR)
+        // =====================================================================
+        var crcTable = null;
+        function crc32(bytes) {
+            if (!crcTable) {
+                crcTable = [];
+                for (var n = 0; n < 256; n++) {
+                    var c = n;
+                    for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+                    crcTable[n] = c >>> 0;
+                }
+            }
+            var crc = 0xFFFFFFFF;
+            for (var i = 0; i < bytes.length; i++) crc = crcTable[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+            return (crc ^ 0xFFFFFFFF) >>> 0;
+        }
+
+        function buildZipBlob(files, mime) {
+            var enc = new TextEncoder();
+            var parts = [];
+            var central = [];
+            var offset = 0;
+            function u16(v) { return [v & 255, (v >> 8) & 255]; }
+            function u32(v) { return [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255]; }
+            files.forEach(function (f) {
+                var name = enc.encode(f.name);
+                var data = enc.encode(f.text);
+                var crc = crc32(data);
+                var local = [].concat(u32(0x04034b50), u16(20), u16(0x0800), u16(0), u16(0), u16(33), u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0));
+                parts.push(new Uint8Array(local), name, data);
+                var cen = [].concat(u32(0x02014b50), u16(20), u16(20), u16(0x0800), u16(0), u16(0), u16(33), u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(offset));
+                central.push(new Uint8Array(cen), name);
+                offset += local.length + name.length + data.length;
+            });
+            var cenSize = 0;
+            central.forEach(function (c) { cenSize += c.length; });
+            var end = new Uint8Array([].concat(u32(0x06054b50), u16(0), u16(0), u16(files.length), u16(files.length), u32(cenSize), u32(offset), u16(0)));
+            return new Blob(parts.concat(central, [end]), { type: mime });
+        }
+
+        function xmlEsc(v) {
+            return String(v == null ? '' : v)
+                .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '')
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function xlsxColName(i) {
+            var n = '';
+            i++;
+            while (i > 0) {
+                var r = (i - 1) % 26;
+                n = String.fromCharCode(65 + r) + n;
+                i = Math.floor((i - 1) / 26);
+            }
+            return n;
+        }
+
+        function xlsxSheetXml(rows, widths) {
+            var x = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">';
+            if (widths) {
+                x += '<cols>' + widths.map(function (w, i) {
+                    return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>';
+                }).join('') + '</cols>';
+            }
+            x += '<sheetData>';
+            rows.forEach(function (row, ri) {
+                if (!row.length) return;
+                x += '<row r="' + (ri + 1) + '">';
+                row.forEach(function (cell, ci) {
+                    if (cell === null || cell === undefined || cell === '') return;
+                    var c = (typeof cell === 'object') ? cell : { v: cell };
+                    var ref = xlsxColName(ci) + (ri + 1);
+                    var st = c.s || 0;
+                    if (typeof c.v === 'number' && isFinite(c.v)) {
+                        x += '<c r="' + ref + '" s="' + st + '"><v>' + c.v + '</v></c>';
+                    } else {
+                        x += '<c r="' + ref + '" s="' + st + '" t="inlineStr"><is><t xml:space="preserve">' + xmlEsc(c.v) + '</t></is></c>';
+                    }
+                });
+                x += '</row>';
+            });
+            return x + '</sheetData></worksheet>';
+        }
+
+        function exportMonthExcelXLSX() {
             var ym = appState.currentMonth;
             var sum = getMonthSummary(ym);
             var mLabel = formatMonthMMYYYY(ym);
+            function B(v) { return { v: v, s: 1 }; }
+            function M(n) { return { v: Number(Number(n).toFixed(2)), s: 2 }; }
 
-            var rows = '';
+            var rows1 = [
+                [B(document.title + ' - ' + t('exSummaryWord') + ' ' + mLabel)],
+                [],
+                [B(t('navIncome')), B(t('navExpenses')), B(t('ovMonthBalance'))],
+                [M(sum.income), M(sum.expense), M(sum.balance)],
+                [],
+                [B(t('exColType')), B(t('exColDesc')), B(t('exColCat')), B(t('exColMonth')), B(t('exColValue'))]
+            ];
             if (sum.dividends > 0) {
-                rows += '<tr><td>' + t('exTypeIncome') + '</td><td>' + escapeHtml(t('dividendsTitle')) + '</td><td>' + escapeHtml(translateCategory('Investimentos')) + '</td><td>' + mLabel + '</td><td>' + sum.dividends.toFixed(2).replace('.', decSep()) + '</td></tr>';
+                rows1.push([t('exTypeIncome'), t('dividendsTitle'), translateCategory('Investimentos'), mLabel, M(sum.dividends)]);
             }
-            for (var i = 0; i < sum.incomes.length; i++) {
-                var inc = sum.incomes[i];
-                rows += '<tr><td>' + t('exTypeIncome') + '</td><td>' + escapeHtml(inc.description) + '</td><td>' + escapeHtml(translateCategory(inc.category)) + '</td><td>' + mLabel + '</td><td>' + inc.amount.toFixed(2).replace('.', decSep()) + '</td></tr>';
-            }
-            for (var k = 0; k < sum.expenses.length; k++) {
-                var exp = sum.expenses[k];
-                rows += '<tr><td>' + t('exTypeExpense') + '</td><td>' + escapeHtml(exp.description) + '</td><td>' + escapeHtml(translateCategory(exp.category)) + '</td><td>' + mLabel + '</td><td>-' + exp.amount.toFixed(2).replace('.', decSep()) + '</td></tr>';
-            }
+            sum.incomes.forEach(function (inc) {
+                rows1.push([t('exTypeIncome'), inc.description, translateCategory(inc.category), mLabel, M(inc.amount)]);
+            });
+            sum.expenses.forEach(function (exp) {
+                rows1.push([t('exTypeExpense'), exp.description, translateCategory(exp.category), mLabel, M(-exp.amount)]);
+            });
 
-            var invRows = '';
-            for (var v = 0; v < appState.investments.length; v++) {
-                var inv = appState.investments[v];
-                var qTot = getTotalQuotas(inv);
-                var mGain = qTot * safeNum(inv.dividendPerShare, 0);
-                invRows += '<tr><td>' + escapeHtml(inv.name) + '</td><td>' + formatQty(inv.initialQuantity) + '</td><td>' + formatQty(inv.purchasedQuantity) + '</td><td>' + formatQty(qTot) + '</td><td>' + safeNum(inv.dividendPerShare, 0).toFixed(2).replace('.', decSep()) + '</td><td>' + mGain.toFixed(2).replace('.', decSep()) + '</td></tr>';
-            }
+            var rows2 = [[B(t('exColAsset')), B(t('lblInitQuotas')), B(t('lblBoughtQuotas')), B(t('exColTotalQ')), B(t('exColDivQ')), B(t('exColMonthlyYield'))]];
+            appState.investments.forEach(function (inv) {
+                var q = getTotalQuotas(inv);
+                rows2.push([inv.name, safeNum(inv.initialQuantity, 0), safeNum(inv.purchasedQuantity, 0), q, M(safeNum(inv.dividendPerShare, 0)), M(q * safeNum(inv.dividendPerShare, 0))]);
+            });
 
-            var xlsHtml = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body>' +
-                '<h3>' + escapeHtml(document.title) + ' - ' + t('exSummaryWord') + ' ' + mLabel + '</h3>' +
-                '<table border="1"><tr><th>' + t('navIncome') + '</th><th>' + t('navExpenses') + '</th><th>' + t('ovMonthBalance') + '</th></tr>' +
-                '<tr><td>' + sum.income.toFixed(2).replace('.', decSep()) + '</td><td>' + sum.expense.toFixed(2).replace('.', decSep()) + '</td><td>' + sum.balance.toFixed(2).replace('.', decSep()) + '</td></tr></table><br>' +
-                '<table border="1"><tr><th>' + t('exColType') + '</th><th>' + t('exColDesc') + '</th><th>' + t('exColCat') + '</th><th>' + t('exColMonth') + '</th><th>' + t('exColValue') + '</th></tr>' + rows + '</table><br>' +
-                '<h4>' + t('exPortfolioTitle') + '</h4>' +
-                '<table border="1"><tr><th>' + t('exColAsset') + '</th><th>' + t('lblInitQuotas') + '</th><th>' + t('lblBoughtQuotas') + '</th><th>' + t('exColTotalQ') + '</th><th>' + t('exColDivQ') + '</th><th>' + t('exColMonthlyYield') + '</th></tr>' + invRows + '</table>' +
-                '</body></html>';
+            var name1 = xmlEsc(t('exSummaryWord').replace(/[\\\/?*\[\]:]/g, ' ').slice(0, 31));
+            var name2 = xmlEsc(t('exPortfolioTitle').replace(/[\\\/?*\[\]:]/g, ' ').slice(0, 31));
+            var NS = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+            var RNS = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+            var head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
 
-            triggerFileDownload('\uFEFF' + xlsHtml, 'Zelo_' + ym + '.xls', 'application/vnd.ms-excel;charset=utf-8;');
+            var files = [
+                { name: '[Content_Types].xml', text: head + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>' },
+                { name: '_rels/.rels', text: head + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="' + RNS + '/officeDocument" Target="xl/workbook.xml"/></Relationships>' },
+                { name: 'xl/workbook.xml', text: head + '<workbook xmlns="' + NS + '" xmlns:r="' + RNS + '"><sheets><sheet name="' + name1 + '" sheetId="1" r:id="rId1"/><sheet name="' + name2 + '" sheetId="2" r:id="rId2"/></sheets></workbook>' },
+                { name: 'xl/_rels/workbook.xml.rels', text: head + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="' + RNS + '/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="' + RNS + '/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="' + RNS + '/styles" Target="styles.xml"/></Relationships>' },
+                { name: 'xl/styles.xml', text: head + '<styleSheet xmlns="' + NS + '"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.00"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>' },
+                { name: 'xl/worksheets/sheet1.xml', text: xlsxSheetXml(rows1, [16, 34, 18, 12, 14]) },
+                { name: 'xl/worksheets/sheet2.xml', text: xlsxSheetXml(rows2, [16, 14, 16, 14, 16, 18]) }
+            ];
+
+            var mime = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+            triggerFileDownload(buildZipBlob(files, mime), 'Zelo_' + ym + '.xlsx', mime, true);
         }
 
         // =====================================================================
@@ -4385,7 +4619,6 @@
                         SafeStorage.setItem(PRIVACY_PREF_KEY, uiFlags.privacyMode ? '1' : '0');
                         syncPrivacyButtonUI();
                         renderAll();
-                        showToast(uiFlags.privacyMode ? t('toastPrivacyOn') : t('toastPrivacyOff'));
                         return;
                     }
 
@@ -4421,13 +4654,13 @@
 
                     if (act === 'export-excel') {
                         closeAllOverlays();
-                        exportMonthExcelXLS();
+                        exportMonthExcelXLSX();
                         return;
                     }
 
-                    if (act === 'export-csv') {
+                    if (act === 'export-json-backup') {
                         closeAllOverlays();
-                        exportMonthCSV();
+                        exportBackupJSON();
                         return;
                     }
 
@@ -4474,6 +4707,49 @@
                         uiFlags.incomeRecurring = !uiFlags.incomeRecurring;
                         actionBtn.classList.toggle('is-on-emerald', uiFlags.incomeRecurring);
                         actionBtn.setAttribute('aria-pressed', String(uiFlags.incomeRecurring));
+                        return;
+                    }
+
+                    if (act === 'close-menu') {
+                        closeAllOverlays();
+                        return;
+                    }
+
+                    if (act === 'dup-exp' && itemId) {
+                        var srcTx = null;
+                        for (var dx = 0; dx < appState.transactions.length; dx++) {
+                            if (appState.transactions[dx].id === itemId) { srcTx = appState.transactions[dx]; break; }
+                        }
+                        if (srcTx) {
+                            appState.transactions.unshift({
+                                id: uid('tx'),
+                                type: srcTx.type,
+                                description: srcTx.description,
+                                amount: srcTx.amount,
+                                category: srcTx.category,
+                                month: appState.currentMonth,
+                                recurring: false,
+                                installmentGroupId: null,
+                                installmentIndex: null,
+                                totalInstallments: null,
+                                excludedMonths: []
+                            });
+                            saveState();
+                            renderAll();
+                            showToast(t('toastExpenseDuplicated'));
+                        }
+                        return;
+                    }
+
+                    if (act === 'open-import-json') {
+                        closeAllOverlays();
+                        var bkInput = document.getElementById('importBackupInput');
+                        if (bkInput) bkInput.click();
+                        return;
+                    }
+
+                    if (act === 'import-restore') {
+                        applyBackup();
                         return;
                     }
 
@@ -4974,6 +5250,31 @@
                 saveState();
                 renderAll();
                 showToast(desc);
+            });
+
+            // Restaurar backup (.json)
+            document.getElementById('importBackupInput').addEventListener('change', function (ev) {
+                var file = ev.target.files && ev.target.files[0];
+                if (!file) return;
+                var reader = new FileReader();
+                reader.onload = function (loadEv) {
+                    try {
+                        var parsed = JSON.parse(String(loadEv.target.result || '{}'));
+                        var data = (parsed && parsed.data && typeof parsed.data === 'object' && !Array.isArray(parsed.data)) ? parsed.data : parsed;
+                        var ok = data && typeof data === 'object' && !Array.isArray(data) && (
+                            Array.isArray(data.transactions) || Array.isArray(data.investments) ||
+                            typeof data.initialBalance === 'number' || isValidYYYYMM(data.currentMonth));
+                        if (!ok) {
+                            showToast(t('toastInvalidBackupStruct'));
+                            return;
+                        }
+                        openBackupModal(data);
+                    } catch (err) {
+                        showToast(t('toastInvalidJson'));
+                    }
+                };
+                reader.readAsText(file, 'UTF-8');
+                ev.target.value = '';
             });
 
             // Formulario de metas
